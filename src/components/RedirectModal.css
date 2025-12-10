@@ -1,0 +1,91 @@
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7); /* Fond sombre */
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Au-dessus de tout */
+}
+
+.modal-box {
+    width: 300px;
+    background: #1a1a1a;
+    border: 1px solid #FDFBF8;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-family: 'Ubuntu Condensed', sans-serif;
+    color: #FDFBF8;
+    animation: popIn 0.2s ease-out;
+}
+
+.modal-header {
+    background: #FDFBF8;
+    color: #1a1a1a;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.modal-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.control-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+}
+.control-dot.red { background: #ff5f56; }
+.control-dot.yellow { background: #ffbd2e; }
+
+.modal-content {
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.modal-message {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modal-footer {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid #333;
+}
+
+.modal-button {
+    background: transparent;
+    border: 1px solid #FDFBF8;
+    color: #FDFBF8;
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.modal-button:hover {
+    background: #FDFBF8;
+    color: #1a1a1a;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

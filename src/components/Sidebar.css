@@ -1,0 +1,299 @@
+/* =========================================
+   🎛️ PARAMÈTRES UTILISATEUR (NE PAS TOUCHER)
+   ========================================= */
+:root {
+  /* --- LOGO LIGHT MODE (SVG) --- */
+  --logo-light-scale: 2.5;
+  --logo-light-x: 0px;
+  --logo-light-y: 2px;
+
+  /* --- LOGO DARK MODE (WEBM) --- */
+  --logo-dark-scale: 1.25;
+  --logo-dark-x: 0px;
+  --logo-dark-y: 0px;
+}
+
+/* =========================================
+   SIDEBAR STRUCTURALE
+   ========================================= */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+}
+
+/* --- HEADER / LOGO --- */
+.sidebar-header {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* --- STYLE LOGO LIGHT (SVG) --- */
+.logo-svg {
+  width: auto;
+  height: 50%;
+  max-width: 80%;
+  transform: scale(var(--logo-light-scale)) translate(var(--logo-light-x), var(--logo-light-y));
+  transition: transform 0.3s ease;
+}
+
+/* --- STYLE LOGO DARK (WEBM) --- */
+.logo-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--logo-dark-scale)) translate(var(--logo-dark-x), var(--logo-dark-y));
+  transition: transform 0.3s ease;
+}
+
+/* --- LISTE WRAPPER --- */
+.video-list-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* En Light mode on veut du padding, en Dark on va le gérer autrement */
+  padding: 1rem 0 1rem 1rem;
+  position: relative;
+  min-height: 100px;
+}
+
+/* CONTAINER FLEX */
+.video-list-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  height: fit-content;
+  max-width: 280px;
+}
+
+/* --- TRACK VERTICALE (Light Only) --- */
+.sidebar-track {
+  display: flex;
+  flex-direction: row;
+  margin-right: 24px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.track-line-3px { width: 3px; background-color: #C4C4C4; }
+.track-line-1px-light { width: 1px; background-color: var(--bg-secondary); }
+.track-line-1px-dark { width: 1px; background-color: #C4C4C4; }
+
+/* --- LISTE ITEMS --- */
+.video-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 0;
+}
+
+/* =========================================
+   STYLE BOUTON LIGHT MODE
+   ========================================= */
+[data-theme="light"] .video-item {
+  position: relative;
+  cursor: pointer;
+}
+
+[data-theme="light"] .item-content-light {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 1rem;
+  border-top: 1px solid var(--bg-secondary);
+  border-bottom: 1px solid var(--bg-secondary);
+  background-color: transparent;
+  color: #737374;
+  transition: all 0.2s ease;
+}
+
+.item-left-group {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+[data-theme="light"] .play-icon {
+  width: 12px; height: 12px; margin-right: 12px; flex-shrink: 0; fill: currentColor;
+}
+
+[data-theme="light"] .item-title {
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 0.95rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500;
+}
+
+[data-theme="light"] .item-number {
+  font-family: 'Ubuntu Condensed', sans-serif;
+  font-size: 1.1rem; margin-left: 10px; font-weight: 400;
+}
+
+[data-theme="light"] .video-item:hover .item-content-light {
+    border-color: #737374;
+    background-color: rgba(115, 115, 116, 0.05);
+}
+
+[data-theme="light"] .video-item.active .item-content-light {
+    background-color: #737374;
+    color: #FDFBF8;
+    border-color: #737374;
+}
+
+.sliding-indicator-svg {
+  position: absolute; top: 0; bottom: 0; margin: auto; height: 11px; left: -29px; z-index: 10; pointer-events: none;
+}
+
+.theme-toggle {
+  margin: 2rem; padding: 0.8rem; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); font-family: 'Ubuntu Condensed', sans-serif; cursor: pointer; text-transform: uppercase; opacity: 0.5; transition: opacity 0.3s;
+}
+.theme-toggle:hover { opacity: 1; }
+
+
+/* =========================================
+   🚨 DARK MODE : STYLE TERMINAL CMD 
+   ========================================= */
+
+/* --- OVERRIDES LAYOUT --- */
+[data-theme="dark"] .sidebar-track { display: none; }
+[data-theme="dark"] .video-list-layout { max-width: 100%; width: 100%; }
+[data-theme="dark"] .video-list-wrapper { 
+    padding: 0.5rem; /* Réduit marge pour effet plein écran */
+    font-family: 'Courier New', monospace; /* Monospace global */
+}
+[data-theme="dark"] .video-items { gap: 4px; } /* Petit espace entre lignes */
+
+/* --- HEADER TERMINAL (Admin % run...) --- */
+.terminal-header {
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    color: #FDFBF8;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+}
+
+.cmd-prompt-line {
+    margin-bottom: 0.8rem;
+}
+.cmd-user { font-weight: bold; }
+.cmd-symbol { margin: 0 4px; opacity: 0.7; }
+
+.terminal-columns {
+    display: flex;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin-bottom: 0.2rem;
+    padding: 0 0.5rem; /* Aligné avec items */
+}
+.col-id { width: 30px; }
+.col-name { flex: 1; }
+.col-status { text-align: right; }
+
+.terminal-divider {
+    opacity: 0.3;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.terminal-empty {
+    padding: 1rem;
+    line-height: 1.6;
+    color: #FDFBF8;
+}
+
+.blink { animation: blinker 1s step-end infinite; }
+@keyframes blinker { 50% { opacity: 0; } }
+
+
+/* --- ITEM TERMINAL (Row) --- */
+.item-content-terminal {
+    font-family: 'Courier New', Courier, monospace;
+    color: #FDFBF8;
+    /* Styles FIGMA adaptés */
+    width: 100%;
+    padding: 12px 8px; /* Padding vertical confort */
+    border-top: 1px solid #646464;
+    border-bottom: 1px solid #646464;
+    background: transparent;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    
+    font-size: 12px;
+    line-height: 18px;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+/* --- HOVER --- */
+[data-theme="dark"] .video-item:hover .item-content-terminal {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- ACTIVE : INVERSION COULEURS --- */
+[data-theme="dark"] .video-item.active .item-content-terminal {
+    background: #F9F9F9; /* Fond clair */
+    color: #1A1A1A;      /* Texte foncé */
+    border-color: #F9F9F9;
+}
+
+/* Ligne Data principale */
+.term-row-data {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.term-id { width: 30px; font-weight: bold; }
+.term-name { 
+    flex: 1; 
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+    text-transform: uppercase;
+}
+.term-status { 
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: pre; /* Garde format ASCII */
+}
+
+/* Ligne Meta (dessous) */
+.term-meta-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    opacity: 0.6;
+}
+
+/* Active : Meta plus visible pour contraste */
+[data-theme="dark"] .video-item.active .term-meta-line {
+    opacity: 0.8;
+}

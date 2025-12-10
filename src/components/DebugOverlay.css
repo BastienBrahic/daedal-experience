@@ -1,0 +1,34 @@
+.debug-overlay {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem;
+    /* Optionnel: fond semi-transparent pour lisibilité sur vidéo */
+    /* background: rgba(0, 0, 0, 0.2); */
+    pointer-events: none; /* Laisse passer les clics vers la vidéo */
+    z-index: 50; /* Au-dessus de la vidéo */
+    font-family: 'Ubuntu Condensed', sans-serif;
+    text-transform: uppercase;
+}
+
+.debug-row {
+    display: flex;
+    justify-content: space-between;
+    width: 120px; /* Largeur fixe pour alignement */
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.debug-label {
+    color: #737374; /* Gris standard */
+    font-weight: 400;
+}
+
+.debug-value {
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums; /* Empêche les chiffres de faire bouger le texte */
+}

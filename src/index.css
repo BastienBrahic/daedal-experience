@@ -1,0 +1,63 @@
+/* Import de la police Ubuntu Condensed */
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Condensed&display=swap');
+
+:root {
+  /* 🎨 Couleurs de fond */
+  --bg-primary: #19191A;    /* Dark mode default */
+  --bg-secondary: #000000;
+  --bg-tertiary: rgba(255, 255, 255, 0.05);
+
+  /* 📝 Textes */
+  --text-main: #FDFBF8;     /* Dark mode text */
+  --text-inverse: #737374;
+  --text-muted: #999999;
+
+  /* 🧱 Bordures */
+  --border-color: rgba(255, 255, 255, 0.362);
+
+  /* 📏 Dimensions Sidebar */
+  --sidebar-width: 320px;
+}
+
+/* ✅ LIGHT MODE (Surcharges) */
+[data-theme="light"] {
+  /* 🎨 Couleurs */
+  --bg-primary: #FDFBF8;    /* Le blanc cassé demandé */
+  --bg-secondary: #FDFBF8;  /* Sidebar bg en light */
+  --bg-tertiary: rgba(0, 0, 0, 0.04);
+
+  /* 📝 Textes */
+  --text-main: #737374;     /* Le gris demandé */
+  --text-inverse: #FDFBF8;
+  --text-muted: #999999;
+
+  /* 🧱 Bordures */
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Ubuntu Condensed', sans-serif; /* Application globale de la font */
+  line-height: 1.5;
+  font-weight: 400;
+  
+  color: var(--text-main);
+  background-color: var(--bg-primary);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
